@@ -1,0 +1,25 @@
+name: weblate-reformat
+on: pull_request_target
+jobs:
+  reformat:
+    if: github.base_ref == 'weblate'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install deps
+        working-directory: frontend
+        env:
+          HUSKY: 0
+        run: yarn install --frozen-lockfile
+      - name: Show token scope
+        run: |
+          echo "GITHUB_TOKEN present: ${GITHUB_TOKEN:+YES}"
+          echo "Contents-write job token can push"
